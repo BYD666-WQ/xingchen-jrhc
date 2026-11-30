@@ -1,67 +1,72 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今日好彩 · 开奖资料站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a43732'/%3E%3Ctext x='16' y='23' font-size='18' font-family='serif' font-weight='900' fill='white' text-anchor='middle'%3E%E5%A5%BD%3C/text%3E%3C/svg%3E"><style>:root{--bg:#fbfaf6;--ink:#1f211f;--muted:#827d73;--line:#ded9cd;--red:#a43732;--sage:#5b6652;--hit:#3f6d4f;--miss:#a43732}
-*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Georgia,"Songti SC","STSong",serif;font-size:15px;line-height:1.6;overflow-x:hidden}
-a{text-decoration:none;color:inherit}.app{max-width:500px;margin:0 auto;padding-bottom:72px;overflow-x:hidden}
-.top{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:flex-start}
-.brand b{display:block;font:900 28px/1 "Songti SC",serif;letter-spacing:.1em}
-.brand span{display:block;margin-top:6px;font:700 10px/1 "Courier New",monospace;letter-spacing:.12em;color:var(--muted)}
-.right{text-align:right;font:700 10px/1.5 "Courier New",monospace;color:var(--muted)}
-.right b{display:block;color:var(--red);font:800 15px/1.2 Arial}
-main{padding:0 20px}.rule{border-top:2px solid var(--ink);margin:0}
-.kicker{display:flex;justify-content:space-between;gap:8px;padding:8px 0;font:700 10px/1.2 "Courier New",monospace;letter-spacing:.08em;color:var(--muted)}
-.kicker b{color:var(--red)}
-.hero{padding:14px 0 14px;border-bottom:1px solid var(--line)}
-.hero h1{margin:0;font:900 76px/.82 "Songti SC",serif;letter-spacing:-.08em;line-height:.85}
-.hero h1 small{font:700 14px/1 "Songti SC",serif;letter-spacing:.04em;color:var(--muted);margin-left:6px}
-.hero p{margin:14px 0 0;font:700 15px/1.7 "Songti SC",serif;color:#3e3b34;max-width:330px}
-.hero p b{color:var(--red)}
-.balls{display:flex;gap:4px;align-items:flex-start;margin:14px 0 10px;flex-wrap:nowrap;overflow-x:auto}
-.bw{display:flex;flex-direction:column;align-items:center;gap:3px;width:36px;flex:none}
-.b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);color:var(--ink);font:900 13px/1 Arial;background:transparent;flex:none}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今日好彩 · 开奖资料站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231d201d%27/%3E%3C/svg%3E"><style>:root{--bg:#f7f6f1;--ink:#1d201d;--muted:#7d7a70;--line:#1d201d;--grid:#d9d5c8;--red:#a43732;--hit:#2f6b4a;--miss:#a43732}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:"Songti SC","STSong",Georgia,serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}.app{max-width:500px;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
+.top{padding:16px 14px 10px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--ink)}
+.brand b{display:block;font:900 26px/1 "Songti SC",serif;letter-spacing:.14em}
+.brand span{display:block;margin-top:5px;font:700 10px/1 "Courier New",monospace;letter-spacing:.1em;color:var(--muted)}
+.right{text-align:right;font:800 10px/1.5 "Courier New",monospace;color:var(--muted)}
+.right b{display:block;color:var(--red);font:800 13px/1.2 Arial}
+main{padding:0 14px}
+.cellhero{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);margin-top:10px}
+.cellhero>div{border-right:2px solid var(--ink);padding:8px 6px;text-align:center}
+.cellhero>div:last-child{border-right:0}
+.cellhero em{display:block;font:700 9px/1 "Courier New",monospace;color:var(--muted);font-style:normal;letter-spacing:.08em}
+.cellhero b{display:block;margin-top:4px;font:900 26px/1 "Songti SC",serif}
+.cellhero .big{font:900 30px/1 "Courier New",monospace;color:var(--red)}
+.balls{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:8px 0}
+.bw{display:grid;place-items:center;gap:2px;border:1px solid var(--grid);padding:4px 0;background:#fff}
+.b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);font:900 12px/1 Arial;background:transparent}
 .b.blue{border-color:#3b6480;color:#31566e}.b.green{border-color:#4b6d54;color:#405e48}
 .b.special{background:var(--ink);color:var(--bg)}
-.z{font:700 10px/1 "Songti SC",serif;color:var(--muted)}
-.plus{font:800 14px/1 Arial;color:var(--red);margin-top:9px;flex:none;padding:0 2px}
-.balls-inline{display:inline-flex;gap:3px;align-items:center;flex-wrap:nowrap}
-.balls-inline .b{width:24px;height:24px;font-size:11px;display:inline-grid}
-.balls-inline .pse{font:900 12px/1 Arial;color:var(--red);font-style:normal;padding:0 1px}
-.meta{display:flex;justify-content:space-between;gap:8px;font:700 10px/1.4 "Courier New",monospace;color:var(--muted);border-top:1px solid var(--line);padding-top:7px}
-.meta b{color:var(--ink)}
-.next{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
-.next small{display:block;font:700 10px/1.4 "Courier New",monospace;letter-spacing:.08em;color:var(--muted)}
-.next b{display:block;margin-top:4px;font:700 15px/1.3 "Songti SC",serif}
-.next i{display:block;margin-top:2px;font:700 10px/1.4 "Courier New",monospace;color:var(--muted);font-style:normal}
-.next .t{font:900 28px/1 "Courier New",monospace;color:var(--ink);letter-spacing:-.04em;white-space:nowrap}
-.section{margin-top:16px}
-.section h2{margin:0 0 6px;font:900 11px/1 "Courier New",monospace;letter-spacing:.14em;color:var(--muted)}
-.blk{border-top:1px solid var(--ink);margin:0 0 14px;padding-top:5px}
-.blk h2{margin:0 0 2px;display:flex;justify-content:space-between;align-items:baseline;font:900 16px/1.3 "Songti SC",serif}
+.z{font:700 9px/1 "Songti SC",serif;color:var(--muted)}
+.plus{display:grid;place-items:center;border:1px solid var(--grid);font:900 12px/1 Arial;color:var(--red);background:#fff}
+.balls-inline{display:inline-flex;gap:2px;align-items:center}
+.balls-inline .b{width:22px;height:22px;font-size:10px}
+.balls-inline .pse{font:900 11px/1 Arial;color:var(--red);font-style:normal;padding:0 1px}
+.meta{display:flex;justify-content:space-between;font:700 10px/1.4 "Courier New",monospace;color:var(--muted);border-top:1px solid var(--grid);padding-top:5px;margin-top:2px}
+.next{display:grid;grid-template-columns:1fr auto;align-items:center;border:2px solid var(--ink);margin:8px 0;padding:8px}
+.next small{display:block;font:700 9px/1.3 "Courier New",monospace;color:var(--muted)}
+.next b{display:block;margin-top:2px;font:700 14px/1.3 "Songti SC",serif}
+.next .t{font:900 24px/1 "Courier New",monospace;color:var(--red)}
+.secttl{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink);margin:14px 0 6px}
+.secttl span{padding:4px 0;font:900 11px/1 "Courier New",monospace;letter-spacing:.1em;color:var(--muted);text-align:center}
+.secttl span:nth-child(2){color:var(--ink)}
+.blk{border:2px solid var(--ink);margin:0 0 10px;background:#fff}
+.blk h2{margin:0;padding:6px 8px;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:1fr auto;align-items:baseline;font:900 16px/1.3 "Songti SC",serif}
 .blk h2 em{font:700 9px/1 "Courier New",monospace;color:var(--muted);font-style:normal}
-.brow{display:flex;align-items:center;gap:6px;min-height:34px;border-bottom:1px solid var(--line);padding:3px 0;font-size:15px}
-.brow .ri{width:46px;flex:none;font:700 11px/1.3 "Courier New",monospace;color:var(--red)}
-.brow .rt{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brow .ro{flex:none;font:700 12px/1.2 "Courier New",monospace;color:var(--ink)}
-.brow b{flex:none;width:32px;text-align:center;font:900 11px/1.4 Arial;border-radius:2px;padding:2px 0}
-.brow b.hit{background:#e4efe6;color:var(--hit);border:1px solid #b9d3c0}
-.brow b.miss{background:#f5e0e0;color:var(--miss);border:1px solid #e0bcbc}
-.brow b.pend{background:#efece2;color:var(--muted);border:1px solid var(--line)}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.gal figure{margin:0;border:1px solid var(--line);padding:4px;text-align:center;background:#fff}
-.gal svg{display:block;width:100%;height:auto}
-.gal figcaption{font:700 9px/1.4 "Courier New",monospace;color:var(--muted);margin-top:3px}
-.arc{border-top:1px solid var(--line)}
-.arc a{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font:700 14px/1.4 "Songti SC",serif}
-.arc a span{font:700 10px/1.4 "Courier New",monospace;color:var(--muted)}
-.zb{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border-top:1px solid var(--line)}
-.zb div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font:700 13px/1.3 "Songti SC",serif}
+.brow{display:grid;grid-template-columns:56px 1fr 104px;border-bottom:1px solid var(--grid);min-height:36px;align-items:center;font-size:15px}
+.brow:last-child{border-bottom:0}
+.brow>span{padding:4px 6px;border-right:1px solid var(--grid);min-width:0}
+.brow>span:last-of-type{border-right:0}
+.brow .ri{font:700 10px/1.3 "Courier New",monospace;color:var(--red)}
+.brow .rt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .ro{font:700 11px/1.3 "Courier New",monospace;text-align:right}
+.brow b{font:900 10px/1.6 Arial;text-align:center;padding:1px 0;margin:2px 6px}
+.brow b.hit{background:#e3efe6;color:var(--hit)}
+.brow b.miss{background:#f6e3e3;color:var(--miss)}
+.brow b.pend{background:#efede4;color:var(--muted)}
+.pending .rt{color:var(--muted)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs a{border:2px solid var(--ink);padding:4px;background:#fff;display:block}
+.thumbs svg{display:block;width:100%;height:auto}
+.thumbs span{display:block;text-align:center;font:700 9px/1.5 "Courier New",monospace;color:var(--muted);margin-top:3px}
+.arc{border:2px solid var(--ink);background:#fff}
+.arc a{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--grid);font:700 14px/1.4 "Songti SC",serif}
+.arc a:last-child{border-bottom:0}
+.arc span{font:700 10px/1.4 "Courier New",monospace;color:var(--muted)}
+.zb{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:#fff}
+.zb div{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid var(--grid);font:700 13px/1.3 "Songti SC",serif}
+.zb div:nth-child(odd){border-right:1px solid var(--grid)}
 .zb em{font:700 10px/1.3 "Courier New",monospace;color:var(--muted);font-style:normal}
-.dl{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
-.dl span{border:1px solid var(--ink);padding:7px 12px;font:800 12px/1 "Courier New",monospace;cursor:pointer}
+.entry anone{display:block}
+.dlentry{border:2px solid var(--ink);background:#fff;padding:9px}
+.dlentry a{display:flex;justify-content:space-between;font:800 14px/1.5 "Songti SC",serif}
 .note{text-align:center;font:700 9px/1.7 "Courier New",monospace;color:var(--muted);margin:12px 0 0}
-.bottom{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,500px);height:64px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+.bottom{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,500px);height:60px;background:var(--bg);border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr)}
 .bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font:700 9px/1 "Songti SC",serif}
 .bottom svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
 .bottom a.on{color:var(--ink)}.bottom a.on svg{stroke:var(--ink)}
-.shot .bottom{display:none}</style></head><body><div class="app"><header class="top"><div class="brand"><b>今日好彩</b><span>JINRI HAOCAI · jrhc.789012.com</span></div><div class="right"><b>jrhc.789012.com</b>每日 21:34 开奖</div></header><main><div class="rule"></div><div class="kicker"><span>开奖记录 · 第 <b id="issue">--</b> 期</span><b>已开奖</b></div><section class="hero"><h1><span id="issue2">--</span><small>期</small></h1><p id="heroP">开奖数据读取中…</p><div class="balls" id="balls"></div><div class="meta" id="meta"></div></section><section class="next"><div><small>NEXT DRAW</small><b>距离下一期开奖</b><i id="cdIssue"></i></div><div class="t" id="cd">--:--:--</div></section><div class="section"><h2>今日主推 / TODAY</h2><div id="hot"></div></div><div class="section"><h2>精选图库 / GALLERY</h2><div class="gal"><figure><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图1"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#a43732" stroke-width="2"/><circle cx="60" cy="46" r="26" fill="none" stroke="#a43732" stroke-width="2"/><text x="60" y="55" font-size="22" font-family="serif" font-weight="900" fill="#a43732" text-anchor="middle">马</text><text x="60" y="96" font-size="15" font-family="serif" fill="#a43732" text-anchor="middle">龙 · 虎</text><text x="60" y="112" font-size="9" font-family="monospace" fill="#827d73" text-anchor="middle">NO.01</text></svg><figcaption>玄机彩图 1</figcaption></figure><figure><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图2"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#5b6652" stroke-width="2"/><circle cx="60" cy="46" r="26" fill="none" stroke="#5b6652" stroke-width="2"/><text x="60" y="55" font-size="22" font-family="serif" font-weight="900" fill="#5b6652" text-anchor="middle">守株</text><text x="60" y="96" font-size="15" font-family="serif" fill="#5b6652" text-anchor="middle">待兔 · 蛇</text><text x="60" y="112" font-size="9" font-family="monospace" fill="#827d73" text-anchor="middle">NO.02</text></svg><figcaption>玄机彩图 2</figcaption></figure><figure><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图3"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#1f211f" stroke-width="2"/><circle cx="60" cy="46" r="26" fill="none" stroke="#1f211f" stroke-width="2"/><text x="60" y="55" font-size="22" font-family="serif" font-weight="900" fill="#1f211f" text-anchor="middle">羊</text><text x="60" y="96" font-size="15" font-family="serif" fill="#1f211f" text-anchor="middle">猴 · 鸡</text><text x="60" y="112" font-size="9" font-family="monospace" fill="#827d73" text-anchor="middle">NO.03</text></svg><figcaption>玄机彩图 3</figcaption></figure><figure><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图4"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#a43732" stroke-width="2"/><circle cx="60" cy="46" r="26" fill="none" stroke="#a43732" stroke-width="2"/><text x="60" y="55" font-size="22" font-family="serif" font-weight="900" fill="#a43732" text-anchor="middle">鼠</text><text x="60" y="96" font-size="15" font-family="serif" fill="#a43732" text-anchor="middle">牛 · 猪</text><text x="60" y="112" font-size="9" font-family="monospace" fill="#827d73" text-anchor="middle">NO.04</text></svg><figcaption>玄机彩图 4</figcaption></figure><figure><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图5"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#5b6652" stroke-width="2"/><circle cx="60" cy="46" r="26" fill="none" stroke="#5b6652" stroke-width="2"/><text x="60" y="55" font-size="22" font-family="serif" font-weight="900" fill="#5b6652" text-anchor="middle">金</text><text x="60" y="96" font-size="15" font-family="serif" fill="#5b6652" text-anchor="middle">木 · 水</text><text x="60" y="112" font-size="9" font-family="monospace" fill="#827d73" text-anchor="middle">NO.05</text></svg><figcaption>玄机彩图 5</figcaption></figure><figure><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图6"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#1f211f" stroke-width="2"/><circle cx="60" cy="46" r="26" fill="none" stroke="#1f211f" stroke-width="2"/><text x="60" y="55" font-size="22" font-family="serif" font-weight="900" fill="#1f211f" text-anchor="middle">火</text><text x="60" y="96" font-size="15" font-family="serif" fill="#1f211f" text-anchor="middle">土 · 合</text><text x="60" y="112" font-size="9" font-family="monospace" fill="#827d73" text-anchor="middle">NO.06</text></svg><figcaption>玄机彩图 6</figcaption></figure></div></div><div class="section"><h2>全年资料目录 / 2026</h2><div class="arc"><a href="#blocks">2026 年 1 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 2 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 3 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 4 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 5 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 6 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 7 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 8 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 9 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 10 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 11 月资料目录<span>01–49 期 ›</span></a><a href="#blocks">2026 年 12 月资料目录<span>01–49 期 ›</span></a></div></div><div class="section"><h2>全部资料 / ALL BLOCKS</h2><div id="blocks"></div></div><div class="section"><h2>战报回填 / RECORD</h2><div class="zb" id="zb"></div></div><div class="section" id="dl"><h2>资料下载 / DOWNLOAD</h2><div class="dl"><span data-dl="json">开奖数据 JSON</span><span data-dl="csv">近 16 期 CSV</span></div></div><p class="note">资料由公开开奖数据按固定规则推导 · 按真实开奖回填准错 · 不构成任何投注建议</p></main><nav class="bottom"><a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5z"/><path d="M9.5 20v-5h5v5"/></svg>首页</a><a href="#hot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>主推</a><a href="#blocks"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>资料</a><a href="#zb"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>战报</a><a href="#dl"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3.5-6 7-6s7 2 7 6"/></svg>我的</a></nav></div><script>var SITE={"domain":"jrhc.789012.com","brand":"今日好彩"};var BLOCKS=[{"id":"parity","name":"单数双数","rule":"parity","hot":true,"tag":"今日主推","rows":14},{"id":"secretOne","name":"泄密一肖","rule":"secretOne","hot":true,"tag":"今日主推","rows":14},{"id":"kill3","name":"绝杀三肖","rule":"kill3","hot":true,"tag":"今日主推","rows":14},{"id":"idiom","name":"成语平特","rule":"idiom","hot":true,"tag":"今日主推","rows":14},{"id":"four","name":"四不像","rule":"four","hot":true,"tag":"今日主推","rows":14},{"id":"superOne","name":"超准一肖","rule":"superOne","hot":false,"tag":"","rows":14},{"id":"buyWhat","name":"买啥开啥","rule":"buyWhat","hot":false,"tag":"","rows":14},{"id":"jiaqin","name":"家禽野兽","rule":"jiaqin","hot":false,"tag":"","rows":14},{"id":"win6","name":"赢钱六肖","rule":"win6","hot":false,"tag":"","rows":14},{"id":"cut2","name":"砍杀二肖","rule":"cut2","hot":false,"tag":"","rows":14},{"id":"repeat","name":"二期必开","rule":"repeat","hot":false,"tag":"","rows":14},{"id":"fiveZ","name":"五肖中特","rule":"fiveZ","hot":false,"tag":"","rows":14},{"id":"nineZ","name":"九肖中特","rule":"nineZ","hot":false,"tag":"","rows":14},{"id":"tail1","name":"平特一尾","rule":"tail1","hot":false,"tag":"","rows":14},{"id":"sixSix","name":"六肖六码","rule":"sixSix","hot":false,"tag":"","rows":14},{"id":"heads","name":"三头中特","rule":"heads","hot":false,"tag":"","rows":14},{"id":"inner3","name":"内幕三码","rule":"inner3","hot":false,"tag":"","rows":14},{"id":"killTable","name":"杀码表","rule":"killTable","hot":false,"tag":"","rows":14}];(function(){
+.shot .bottom{display:none}</style></head><body><div class="app"><header class="top"><div class="brand"><b>今日好彩</b><span>JINRI HAOCAI · jrhc.789012.com</span></div><div class="right"><b>jrhc.789012.com</b>周三 21:34</div></header><main><div class="cellhero"><div><em>ISSUE / 期号</em><b id="issue2">--</b></div><div><em>NEXT / 倒计时</em><b class="big" id="cd">--:--:--</b></div><div><em>SPECIAL / 特码</em><b id="issue">--</b></div></div><p class="desc" id="heroP" style="font:700 15px/1.7 serif;margin:8px 0">开奖数据读取中…</p><div class="balls" id="balls"></div><div class="meta" id="meta"><span>6 正码</span><i>+</i><span>特码</span></div><div class="next"><div><small>NEXT DRAW</small><b id="cdIssue">下一期</b></div><div class="t" id="cd2">--</div></div><div class="secttl"><span>今日主推</span><span>三栏宫格</span><span>真实回填</span></div><div id="hot"></div><div class="secttl"><span>精选图库</span><span>入口</span><span>3 张</span></div><div class="thumbs"><a href="gallery.html"><div><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图1"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#a43732" stroke-width="2"/><circle cx="60" cy="46" r="25" fill="none" stroke="#a43732" stroke-width="2"/><text x="60" y="55" font-size="21" font-family="serif" font-weight="900" fill="#a43732" text-anchor="middle">虎</text><text x="60" y="97" font-size="11" font-family="monospace" fill="#827d73" text-anchor="middle">NO.01</text></svg></div><span>玄机彩图 1</span></a><a href="gallery.html"><div><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图2"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#a43732" stroke-width="2"/><circle cx="60" cy="46" r="25" fill="none" stroke="#a43732" stroke-width="2"/><text x="60" y="55" font-size="21" font-family="serif" font-weight="900" fill="#a43732" text-anchor="middle">龙</text><text x="60" y="97" font-size="11" font-family="monospace" fill="#827d73" text-anchor="middle">NO.02</text></svg></div><span>玄机彩图 2</span></a><a href="gallery.html"><div><svg viewBox="0 0 120 120" role="img" aria-label="玄机彩图3"><rect x="2" y="2" width="116" height="116" fill="#fff" stroke="#a43732" stroke-width="2"/><circle cx="60" cy="46" r="25" fill="none" stroke="#a43732" stroke-width="2"/><text x="60" y="55" font-size="21" font-family="serif" font-weight="900" fill="#a43732" text-anchor="middle">马</text><text x="60" y="97" font-size="11" font-family="monospace" fill="#827d73" text-anchor="middle">NO.03</text></svg></div><span>玄机彩图 3</span></a></div><div class="secttl"><span>全年目录</span><span>2026</span><span>12 个月</span></div><div class="arc"><a href="#blocks">2026 年 1 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 2 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 3 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 4 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 5 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 6 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 7 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 8 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 9 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 10 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 11 月资料<span>01–49 期 ›</span></a><a href="#blocks">2026 年 12 月资料<span>01–49 期 ›</span></a></div><div class="secttl"><span>全部资料</span><span>18 块</span><span>每块 15 期</span></div><div id="blocks"></div><div class="secttl"><span>战报回填</span><span>准 / 错</span><span>按真实开奖</span></div><div class="zb" id="zb"></div><div class="secttl"><span>资料下载</span><span>二级页</span><span>JSON/TXT</span></div><div class="dlentry"><a href="downloads.html">进入下载页 <span>›</span></a></div><p class="note">资料由公开开奖数据按固定规则推导 · 按真实开奖回填准错 · 不构成任何投注建议</p></main><nav class="bottom"><a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5z"/><path d="M9.5 20v-5h5v5"/></svg>首页</a><a href="#hot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>主推</a><a href="gallery.html"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>图库</a><a href="#zb"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>战报</a><a href="downloads.html"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg>下载</a></nav></div><script>var SITE={"domain":"jrhc.789012.com"};var BLOCKS=[{"id":"sixSix","name":"六肖六码","rule":"sixSix","hot":true,"tag":"","rows":14},{"id":"heads","name":"三头中特","rule":"heads","hot":true,"tag":"","rows":14},{"id":"tail1","name":"平特一尾","rule":"tail1","hot":true,"tag":"","rows":14},{"id":"inner3","name":"内幕三码","rule":"inner3","hot":true,"tag":"","rows":14},{"id":"jiaqin","name":"家禽野兽","rule":"jiaqin","hot":true,"tag":"","rows":14},{"id":"parity","name":"单数双数","rule":"parity","hot":false,"tag":"","rows":14},{"id":"secretOne","name":"泄密一肖","rule":"secretOne","hot":false,"tag":"","rows":14},{"id":"superOne","name":"超准一肖","rule":"superOne","hot":false,"tag":"","rows":14},{"id":"buyWhat","name":"买啥开啥","rule":"buyWhat","hot":false,"tag":"","rows":14},{"id":"win6","name":"赢钱六肖","rule":"win6","hot":false,"tag":"","rows":14},{"id":"cut2","name":"砍杀二肖","rule":"cut2","hot":false,"tag":"","rows":14},{"id":"repeat","name":"二期必开","rule":"repeat","hot":false,"tag":"","rows":14},{"id":"kill3","name":"绝杀三肖","rule":"kill3","hot":false,"tag":"","rows":14},{"id":"idiom","name":"成语平特","rule":"idiom","hot":false,"tag":"","rows":14},{"id":"four","name":"四不像","rule":"four","hot":false,"tag":"","rows":14},{"id":"fiveZ","name":"五肖中特","rule":"fiveZ","hot":false,"tag":"","rows":14},{"id":"nineZ","name":"九肖中特","rule":"nineZ","hot":false,"tag":"","rows":14},{"id":"killTable","name":"杀码表","rule":"killTable","hot":false,"tag":"","rows":14}];(function(){
 var ZOD_ORDER=["马","蛇","龙","兔","虎","牛","鼠","猪","狗","鸡","猴","羊"];
 var ZOD_ALL=["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"];
 var JIAQIN=["牛","马","羊","鸡","狗","猪"];

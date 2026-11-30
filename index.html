@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>今日好彩 · 活动资料站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c05a1f'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3E%E5%A5%BD%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff7ee;--card:#fff;--ink:#33261a;--muted:#8a705a;--line:#f0dcc6;--a:#c05a1f;--a2:#e0742f;--soft:#ffe8d2;--soft2:#fff3e6;--green:#3f7d56;--red:#b93b32;--blue:#2f6f9f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.app{max-width:480px;margin:0 auto;padding-bottom:76px;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 8px}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--a2),var(--a));color:#fff;display:grid;place-items:center;font:900 16px/1 Arial;transform:rotate(-4deg)}
+.brand b{display:block;font:900 18px/1.1 sans-serif}
+.brand span{display:block;margin-top:3px;font:800 9px/1 Arial;color:var(--muted);letter-spacing:.02em}
+.right{display:flex;align-items:center;gap:6px}
+.chip{font:800 9px/1 Arial;color:var(--a);background:var(--soft2);border:1px solid var(--line);border-radius:99px;padding:7px 9px}
+.ava{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font:800 10px/1 Arial;color:var(--a)}
+.tabs{display:flex;gap:6px;padding:4px 14px 8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:800 11px/1 sans-serif;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;cursor:pointer;min-height:34px;display:flex;align-items:center}
+.tab.on{background:var(--a);border-color:var(--a);color:#fff}
+main{padding:0 0 8px}
+.hero{margin:2px 14px 10px;background:linear-gradient(135deg,#ffe3bf,#ffd2a4 55%,#ffc592);border:1px solid #f2c797;border-radius:20px;padding:14px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(192,90,31,.18);border-radius:50%;right:-38px;top:-46px;pointer-events:none}
+.hero small{font:900 8px/1 Arial;letter-spacing:.12em;color:#8f4c24}
+.hero h1{margin:7px 0 4px;font:900 23px/1.2 sans-serif;color:#4a2b17;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p{margin:0;font:700 10px/1.55 sans-serif;color:#7b5536}
+.hero .tag{display:inline-block;margin-top:9px;background:#fff8ef;border:1px solid #e9b98b;color:#9a451a;font:800 9px/1 Arial;padding:6px 8px;border-radius:5px}
+.hero .art{position:absolute;right:12px;bottom:12px;text-align:right}
+.hero .art b{display:block;font:900 32px/.85 Arial;color:#b94f18;letter-spacing:-.05em}
+.hero .art span{font:900 7px/1 Arial;color:#8f4c24;letter-spacing:.1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;margin:0 14px 10px}
+.chd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #f6ecdf;padding-bottom:7px}
+.chd b{font:900 13px/1.2 sans-serif}
+.chd span{font:800 9px/1.2 Arial;color:var(--muted)}
+.balls{display:flex;justify-content:space-between;align-items:flex-start;gap:3px;margin-top:9px}
+.bw{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 13px/1 Arial;background:#ccc;flex:none}
+.b.red{background:linear-gradient(145deg,#d2453c,#b93b32)}
+.b.blue{background:linear-gradient(145deg,#3a7fae,#2f6f9f)}
+.b.green{background:linear-gradient(145deg,#4b8f63,#3f7d56)}
+.b.sp{box-shadow:0 0 0 3px #ffe2c4,0 3px 8px rgba(192,90,31,.28)}
+.z{font:800 9px/1 sans-serif;color:var(--muted);white-space:nowrap}
+.plus{font:900 12px/1 Arial;color:var(--a);margin-top:11px;flex:none}
+.stats{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.st{font:800 9px/1 Arial;color:var(--muted);background:var(--soft2);border:1px solid #f5e4cf;border-radius:6px;padding:5px 7px}
+.st b{color:var(--a)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.next small{font:800 8px/1.3 Arial;color:var(--muted);letter-spacing:.06em}
+.next b{display:block;font:900 11px/1.3 sans-serif;margin-top:3px}
+.next .t{font:900 21px/1 "Courier New",monospace;color:var(--a);letter-spacing:.01em;white-space:nowrap}
+.next .t.dim{color:var(--muted)}
+.sec{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 15px 8px}
+.sec h2{margin:0;font:900 15px/1.2 sans-serif}
+.sec h2 i{font-style:normal;color:var(--a)}
+.sec span{font:800 8px/1 Arial;color:var(--muted)}
+.hist{display:flex;flex-direction:column}
+.hrow{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed #f3e7d8;min-width:0}
+.hrow:last-child{border-bottom:0}
+.hissue{font:900 10px/1 Arial;color:var(--a);width:34px;flex:none}
+.hnums{display:flex;gap:3px;flex-wrap:nowrap;overflow:hidden;flex:1;min-width:0}
+.hn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 9px/1 Arial;flex:none}
+.hn.red{background:#c8443c}.hn.blue{background:#3878a5}.hn.green{background:#478a5f}
+.hn.sp{box-shadow:0 0 0 2px #ffe2c4}
+.hmeta{font:800 9px/1 Arial;color:var(--muted);flex:none;text-align:right;min-width:52px}
+.hmeta b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 14px 10px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px;min-width:0}
+.mini h4{margin:0 0 7px;font:900 12px/1.2 sans-serif;display:flex;justify-content:space-between;align-items:center}
+.mini h4 span{font:800 8px/1 Arial;color:var(--a);background:var(--soft2);border-radius:99px;padding:4px 6px}
+.zchips{display:flex;flex-wrap:wrap;gap:5px}
+.zch{font:900 11px/1 sans-serif;color:var(--a);background:var(--soft);border:1px solid #f3d7b6;border-radius:8px;padding:6px 7px;min-width:34px;text-align:center}
+.nchips{display:flex;flex-wrap:wrap;gap:5px}
+.nch{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:32px}
+.nch b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 10px/1 Arial}
+.nch b.red{background:#c8443c}.nch b.blue{background:#3878a5}.nch b.green{background:#478a5f}
+.nch span{font:800 8px/1 sans-serif;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:flex;align-items:center;gap:7px;font:800 9px/1 Arial;color:var(--muted)}
+.bar span:first-child{width:26px;flex:none;color:var(--ink)}
+.bar .track{flex:1;height:7px;border-radius:99px;background:#f6eee3;overflow:hidden}
+.bar .fill{display:block;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--a2),var(--a))}
+.bar em{font-style:normal;width:20px;text-align:right;flex:none}
+.streak{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.streak .big{font:900 26px/1 Arial;color:var(--a)}
+.streak .big small{font:800 10px/1 sans-serif;color:var(--muted);margin-left:4px}
+.marks{display:flex;gap:4px;flex-wrap:wrap}
+.mk{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font:900 10px/1 Arial;color:#fff;background:#d8cec2}
+.mk.hit{background:var(--green)}.mk.miss{background:#cfc3b5}
+.tip{font:700 8px/1.6 sans-serif;color:var(--muted);margin:6px 0 0}
+.foot{margin:14px 16px 6px;padding:12px 0;border-top:1px solid var(--line);text-align:center;font:700 8px/1.7 sans-serif;color:var(--muted)}
+.foot b{display:block;font:900 10px/1.6 Arial;color:var(--a);letter-spacing:.04em}
+.bottom{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);height:64px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font:800 9px/1 sans-serif}
+.bottom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bottom a.on{color:var(--a)}
+.shot .bottom{display:none}
+.skel{opacity:.55}
+</style></head><body>
+<div class="app">
+<header class="top"><a class="brand" href="#"><i class="logo">好</i><span><b>今日好彩</b><span>haocai.demo · 活动资料</span></span></a><div class="right"><span class="chip" id="topIssue">加载中</span><span class="ava">我</span></div></header>
+<div class="tabs" id="tabs"></div>
+<main>
+<section class="hero"><small>TODAY ACTIVITY / 每日好彩</small><h1>今晚开奖，<br><em>先看一手资料</em></h1><p>每日 21:30–21:34 更新 · 开奖资料同步</p><span class="tag" id="heroTag">资料每天更新</span><div class="art"><b id="heroIssue">--</b><span>ISSUE</span></div></section>
+<section class="card" id="drawCard"><div class="chd"><b id="dIssue">正在读取开奖数据…</b><span id="dMeta">—</span></div><div class="balls" id="dBalls"></div><div class="stats" id="dStats"></div></section>
+<section class="card next"><div><small>NEXT DRAW</small><b id="nextIssue">下一期开奖倒计时</b></div><div class="t" id="nextTime">--:--:--</div></section>
+<div class="sec"><h2>历史开奖</h2><span>近 8 期</span></div>
+<section class="card"><div class="hist" id="histList"></div></section>
+<div class="sec"><h2>今日<i>精选</i>资料</h2><span>算法生成</span></div>
+<section class="grid2"><div class="mini"><h4>今日精选六肖<span>近6期热肖</span></h4><div class="zchips" id="pSix"></div></div><div class="mini"><h4>幸运七码<span>近10期热度</span></h4><div class="nchips" id="pSeven"></div></div></section>
+<section class="card" style="margin-top:0"><div class="chd"><b>免费公开</b><span>近10期形态统计</span></div><div class="bars" id="pPub" style="margin-top:9px"></div></section>
+<section class="card"><div class="chd"><b>连中记录</b><span>六肖回测·近8期</span></div><div class="streak" style="margin-top:9px"><div><div class="big" id="streakNum">0<small>连中</small></div><div class="tip" id="streakRate">命中率 —</div></div><div class="marks" id="streakMarks"></div></div><p class="tip">历史回测由公开开奖数据实时计算，仅作资料参考。</p></section>
+<footer class="foot"><b>haocai.demo</b>开奖资料站 · 每日 21:30–21:34 更新<br>示例数据 · 不构成任何投注建议 · 谨慎参考</footer>
+</main>
+<nav class="bottom">
+<a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5z"/><path d="M9.5 20v-5h5v5"/></svg>首页</a>
+<a href="#drawCard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>开奖</a>
+<a href="#pSix"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>资料</a>
+<a href="#histList"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>排行</a>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3.5-6 7-6s7 2 7 6"/></svg>我的</a>
+</nav>
+</div>
+<script>
+var SRC=["https://789012.com/data/","https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/gh-pages/data/","https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@gh-pages/data/"];
+var ZODIAC={};var COLOR={};var WUXING={};
+var ZODIAC_ORDER=["马","蛇","龙","兔","虎","牛","鼠","猪","狗","鸡","猴","羊"];
+var STATE={games:{},cur:"xg",loading:true,timer:null};
+function pad(n){n=String(n);return n.length<2?"0"+n:n}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function zodiacOfNum(n){var v=parseInt(n,10);if(!v)return "";var i=(v-1)%12;return ZODIAC_ORDER[i]||""}
+function initTables(){for(var i=1;i<=49;i++){var k=pad(i);ZODIAC[k]=zodiacOfNum(i)}
+var C={red:[1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46],blue:[3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48],green:[5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49]};
+for(var key in C){C[key].forEach(function(v){COLOR[pad(v)]=key==="red"?"红":key==="blue"?"蓝":"绿"})}
+var W={金:[1,2,9,10,23,24,31,32,39,40],木:[5,6,13,14,21,22,35,36,43,44],水:[11,12,17,18,25,26,33,34,41,42,49],火:[7,8,15,16,29,30,37,38,45,46],土:[3,4,19,20,27,28,47,48]};
+for(var k2 in W){W[k2].forEach(function(v){WUXING[pad(v)]=k2})}}
+function enrich(nums){return (nums||[]).map(function(n){var c=pad(n.c);return {c:c,z:n.z||ZODIAC[c]||"",color:n.color||COLOR[c]||"",wuxing:n.wuxing||WUXING[c]||""}})}
+function getJSON(name){var i=0;function go(){if(i>=SRC.length)return Promise.resolve(null);var u=SRC[i++]+name+"?t="+Date.now();return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){return j||go()})}return go()}
+function colorCls(c){return c==="红"?"red":c==="蓝"?"blue":c==="绿"?"green":""}
+function fmtTime(iso){if(!iso)return "";var d=new Date(iso);if(isNaN(d))return "";return pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+function shortIssue(n){n=String(n||"");return n.length>3?n.slice(-3):n}
+function normNewgang(md){var hist=(md.history||[]).slice().sort(function(a,b){return b.issue-a.issue});var h=hist.map(function(it){return {issue:it.issue,nums:enrich(it.nums),time:it.visibleFrom,publishedAt:it.publishedAt}});var cur=md.current||{};return {key:"xg",name:"新港",issue:h.length?h[0].issue:"--",nums:h.length?h[0].nums:[],history:h,time:(md.dailyTime||"21:34"),nextIssue:cur.issue||"",nextFrom:cur.visibleFrom||""}}
+function normGame(g,key,time){var hist=(g.history||[]).slice().sort(function(a,b){return b.issue-a.issue});var h=hist.map(function(it){return {issue:it.shortIssue||it.issue,nums:enrich(it.nums),time:it.date||"",fullIssue:it.issue}});return {key:key,name:key==="xa"?"新澳":"香港",issue:h.length?h[0].issue:"--",nums:h.length?h[0].nums:[],history:h,time:time,nextIssue:(h.length?(parseInt(h[0].issue,10)+1):""),nextFrom:""}}
+function loadAll(){return Promise.all([getJSON("manual-draw.json"),getJSON("draw.json"),getJSON("site-config.json")]).then(function(r){var md=r[0]||{},draw=r[1]||{},cfg=r[2]||{};var times=(cfg&&cfg.drawTimes)||{};var g={};if(md.history&&md.history.length)g.xg=normNewgang(md);var games=draw.games||[];games.forEach(function(x){if(x.rule==="Macau")g.xa=normGame(x,"xa",(times.newmo&&times.newmo.time)||"21:30");if(x.rule==="HongKong")g.hk=normGame(x,"hk",(times.hk&&times.hk.time)||"21:30")});if(!g.xa)g.xa={key:"xa",name:"新澳",issue:"--",nums:[],history:[],time:"21:30"};if(!g.hk)g.hk={key:"hk",name:"香港",issue:"--",nums:[],history:[],time:"21:30"};STATE.games=g;STATE.loading=false;renderAll()})}
+function renderTabs(){var keys=["xg","xa","hk"];document.getElementById("tabs").innerHTML=keys.map(function(k){var g=STATE.games[k];if(!g)return "";return "<div class=\"tab"+(k===STATE.cur?" on":"")+"\" data-k=\""+k+"\">"+esc(g.name)+" · "+esc(shortIssue(g.issue))+" 期</div>"}).join("");var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++){tabs[i].addEventListener("click",function(){STATE.cur=this.getAttribute("data-k");renderAll()})}}
+function curGame(){return STATE.games[STATE.cur]||STATE.games.xg||null}
+function renderDraw(){var g=curGame();if(!g)return;var issueEl=document.getElementById("dIssue");var metaEl=document.getElementById("dMeta");var ballsEl=document.getElementById("dBalls");var statsEl=document.getElementById("dStats");document.getElementById("topIssue").textContent=shortIssue(g.issue)+" 期";document.getElementById("heroIssue").textContent=shortIssue(g.issue);document.getElementById("heroTag").textContent=shortIssue(g.issue)+" 期已开奖 · 资料已更新";issueEl.textContent=g.name+" 第 "+shortIssue(g.issue)+" 期开奖";metaEl.textContent="每日 "+g.time+" 更新";if(!g.nums.length){ballsEl.innerHTML="<div class=\"skel\" style=\"font:800 11px/1.6 sans-serif;color:var(--muted)\">开奖数据读取中…<br>（数据源未返回内容时请稍后刷新）</div>";statsEl.innerHTML="";return}var main=g.nums.slice(0,6);var sp=g.nums[6]||null;var html=main.map(function(n){return "<div class=\"bw\"><span class=\"b "+colorCls(n.color)+"\">"+esc(n.c)+"</span><span class=\"z\">"+esc(n.z)+"</span></div>"}).join("");if(sp){html+="<span class=\"plus\">+</span><div class=\"bw\"><span class=\"b "+colorCls(sp.color)+" sp\">"+esc(sp.c)+"</span><span class=\"z\">"+esc(sp.z)+"</span></div>"}ballsEl.innerHTML=html;var all=g.nums||[];var spc=sp?sp.color:"";var odd=sp?parseInt(sp.c,10)%2===1:null;var big=sp?parseInt(sp.c,10)>=25:null;var tail=sp?String(sp.c).slice(-1):"";statsEl.innerHTML=[spc?"特码波色 <b>"+esc(spc)+"波</b>":"",odd===null?"":"单双 <b>"+(odd?"单":"双")+"</b>",big===null?"":"大小 <b>"+(big?"大":"小")+"</b>",tail?"尾数 <b>"+esc(tail)+"</b>":"",sp&&sp.wuxing?"五行 <b>"+esc(sp.wuxing)+"</b>":""].filter(Boolean).map(function(s){return "<span class=\"st\">"+s+"</span>"}).join("")}
+function nextDrawTarget(g){if(!g)return null;if(g.nextFrom){var d=new Date(g.nextFrom);if(!isNaN(d)&&d.getTime()>Date.now())return d}var parts=(g.time||"21:34").split(":");var h=parseInt(parts[0],10)||21;var m=parseInt(parts[1],10)||34;var now=new Date();var t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0,0);if(t.getTime()<=now.getTime())t=new Date(t.getTime()+86400000);return t}
+function fmtCount(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000);var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;return pad(h)+":"+pad(m)+":"+pad(s)}
+function tick(){var g=curGame();var t=nextDrawTarget(g);var el=document.getElementById("nextTime");var issueEl=document.getElementById("nextIssue");if(!t){el.textContent="--:--:--";return}el.textContent=fmtCount(t.getTime()-Date.now());el.className="t"+(t.getTime()-Date.now()<3600000?"":" dim");issueEl.textContent=(g.nextIssue?"下一期 "+shortIssue(g.nextIssue)+" 期":"下一期")+" · 每日 "+g.time}
+function renderHist(){var g=curGame();var box=document.getElementById("histList");if(!g||!g.history.length){box.innerHTML="<p class=\"tip\">暂无历史数据</p>";return}box.innerHTML=g.history.slice(0,8).map(function(it){var main=(it.nums||[]).slice(0,6);var sp=(it.nums||[])[6];var hn=main.map(function(n){return "<span class=\"hn "+colorCls(n.color)+"\">"+esc(n.c)+"</span>"}).join("");if(sp)hn+="<span class=\"hn "+colorCls(sp.color)+" sp\">"+esc(sp.c)+"</span>";return "<div class=\"hrow\"><span class=\"hissue\">"+esc(shortIssue(it.issue))+"</span><div class=\"hnums\">"+hn+"</div><span class=\"hmeta\">"+(sp?"<b>"+esc(sp.z)+"</b> "+esc(sp.color)+"波":"—")+"</span></div>"}).join("")}
+function zodiacCount(g,n){var map={};(g.history||[]).slice(0,n).forEach(function(it){var sp=(it.nums||[])[6];if(sp&&sp.z)map[sp.z]=(map[sp.z]||0)+1});return map}
+function renderSix(g){var cnt=zodiacCount(g,6);var arr=Object.keys(cnt).map(function(z){return {z:z,n:cnt[z]}});arr.sort(function(a,b){return b.n-a.n||a.z.localeCompare(b.z)});var top=arr.slice(0,6).map(function(x){return x.z});while(top.length<6){var i=0;while(top.indexOf(ZODIAC_ORDER[i])>=0)i++;top.push(ZODIAC_ORDER[i])}document.getElementById("pSix").innerHTML=top.map(function(z){var nums=[];for(var i=1;i<=49;i++){if(ZODIAC[pad(i)]===z)nums.push(pad(i))}return "<span class=\"zch\" title=\""+nums.join(" ")+"\">"+esc(z)+"</span>"}).join("")}
+function numCount(g,n){var map={};(g.history||[]).slice(0,n).forEach(function(it){(it.nums||[]).forEach(function(x){map[x.c]=(map[x.c]||0)+1})});return map}
+function renderSeven(g){var cnt=numCount(g,10);var arr=Object.keys(cnt).map(function(c){return {c:c,n:cnt[c]}});arr.sort(function(a,b){return b.n-a.n||parseInt(a.c,10)-parseInt(b.c,10)});var top=arr.slice(0,7).map(function(x){return x.c});document.getElementById("pSeven").innerHTML=top.map(function(c){return "<div class=\"nch\"><b class=\""+colorCls(COLOR[c])+"\">"+esc(c)+"</b><span>"+esc(ZODIAC[c]||"")+"</span></div>"}).join("")}
+function renderPub(g){var hist=(g.history||[]).slice(0,10);var col={红:0,蓝:0,绿:0};var odd=0,even=0;hist.forEach(function(it){var sp=(it.nums||[])[6];if(!sp)return;if(col[sp.color]!=null)col[sp.color]++;var v=parseInt(sp.c,10);if(v%2)odd++;else even++});var total=hist.filter(function(it){return (it.nums||[])[6]}).length||1;var rows=[["红波",col.红],["蓝波",col.蓝],["绿波",col.绿],["单数",odd],["双数",even]];document.getElementById("pPub").innerHTML=rows.map(function(r){var pct=Math.round(r[1]/total*100);return "<div class=\"bar\"><span>"+r[0]+"</span><span class=\"track\"><span class=\"fill\" style=\"width:"+pct+"%\"></span></span><em>"+r[1]+"</em></div>"}).join("")}
+function renderStreak(g){var hist=g.history||[];var marks=[];var streak=0,counting=true,hit=0,total=0;for(var i=0;i<Math.min(8,hist.length);i++){var cur=hist[i];var prev=hist.slice(i+1,i+7);if(prev.length<3)break;var cnt={};prev.forEach(function(it){var sp=(it.nums||[])[6];if(sp&&sp.z)cnt[sp.z]=(cnt[sp.z]||0)+1});var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b)}).slice(0,6);var spc=(cur.nums||[])[6];var isHit=!!(spc&&top.indexOf(spc.z)>=0);total++;if(isHit)hit++;if(counting){if(isHit)streak++;else counting=false}marks.unshift(isHit?"hit":"miss")}document.getElementById("streakNum").innerHTML=streak+"<small>连中</small>";document.getElementById("streakRate").textContent="近"+total+"期命中率 "+Math.round(hit/(total||1)*100)+"%";document.getElementById("streakMarks").innerHTML=marks.map(function(m){return "<span class=\"mk "+m+"\">"+(m==="hit"?"中":"×")+"</span>"}).join("")}
+function renderAll(){if(!curGame())return;renderTabs();renderDraw();renderHist();var g=curGame();renderSix(g);renderSeven(g);renderPub(g);renderStreak(g);tick()}
+function boot(){if(/[?&]shot=1/.test(location.search)){document.documentElement.className+=" shot"}initTables();loadAll().catch(function(){});setInterval(tick,1000);setInterval(function(){loadAll().catch(function(){})},30000)}
+boot();
+</script></body></html>

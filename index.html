@@ -132,7 +132,7 @@ var hotEl=document.getElementById("hot"),allEl=document.getElementById("blocks")
 var hotHtml="",allHtml="",zbRows="";
 BLOCKS.forEach(function(def){var rows="",hitN=0,missN=0,n=Math.min(def.rows||14,h.length-1);
 for(var i=0;i<n;i++){var cur=h[i],prior=h.slice(i+1);if(!prior.length)break;var rec=RULES[def.rule](prior,cur.issue);var cs=spOf(cur);var ok=cs?rec.judge(cs):null;if(ok===true)hitN++;else if(ok===false)missN++;rows+=rowHTML(cur,def.name,rec,cur.issue)}
-if(g.nextIssue){var rec0=RULES[def.rule](h,g.nextIssue);rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00</span><b class="pend">待开</b></div>'+rows}
+if(g.nextIssue){var rec0=RULES[def.rule](h,g.nextIssue);rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期:</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00</span><b class="pend">待开</b></div>'+rows}
 var bh='<section class="blk" id="b-'+def.id+'"><h2>'+esc(def.name)+'<em>'+(def.tag||"")+'</em></h2>'+rows+'</section>';
 if(def.hot)hotHtml+=bh;else allHtml+=bh;
 zbRows+='<div><span>'+esc(def.name)+'</span><em>准'+hitN+' / 错'+missN+'</em></div>'});

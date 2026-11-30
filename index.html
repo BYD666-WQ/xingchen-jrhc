@@ -13,15 +13,15 @@ main{padding:0 14px}
 .cellhero em{display:block;font:700 9px/1 "Courier New",monospace;color:var(--muted);font-style:normal;letter-spacing:.08em}
 .cellhero b{display:block;margin-top:4px;font:900 26px/1 "Songti SC",serif}
 .cellhero .big{font:900 30px/1 "Courier New",monospace;color:var(--red)}
-.balls{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:10px 0;flex-wrap:nowrap;overflow-x:auto;padding:2px 0}
+.balls{display:flex;justify-content:center;align-items:flex-start;gap:3px;margin:10px 0;flex-wrap:nowrap;overflow-x:auto;padding:2px 0}
 .bw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;background:transparent;flex:none}
-.b{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:3px solid #1d201d;font:900 21px/1 Arial;background:#fff;color:#1d201d;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid #1d201d;font:900 18px/1 Arial;background:#fff;color:#1d201d;box-shadow:0 1px 0 rgba(0,0,0,.15)}
 .b.red{background:#c0202a;border-color:#7e0f16;color:#fff}
 .b.blue{background:#1f5c98;border-color:#0f3a66;color:#fff}
 .b.green{background:#1f7a4d;border-color:#0d4d2f;color:#fff}
 .b.special{background:#1d201d;border-color:#000;color:#f5c451;box-shadow:0 0 0 3px #f0d9a8}
-.z{font:900 14px/1 "Songti SC",serif;color:var(--ink)}
-.plus{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:50px;font:900 20px/1 Arial;color:var(--red);background:transparent}
+.z{font:900 14px/1 "Songti SC",serif;color:#222}
+.plus{display:flex;align-items:center;justify-content:center;flex:none;width:16px;height:58px;font:900 20px/1 Arial;color:var(--red);background:transparent}
 .balls-inline{display:inline-flex;gap:2px;align-items:center}
 .balls-inline .b{width:28px;height:28px;font-size:12px;border-width:2px}
 .balls-inline .pse{font:900 11px/1 Arial;color:var(--red);font-style:normal;padding:0 1px}
@@ -128,7 +128,8 @@ missZ:function(p){var best="",bm=-1;ZOD_ALL.forEach(function(z){var m=0;for(var 
 nextZ:function(p){var sp=p[0].nums[p[0].nums.length-1];var z=ZOD_ORDER[(ZOD_ORDER.indexOf(sp.z)+1)%12];return {txt:"定位"+z,judge:function(c){return c.z===z}}}
 };
 function ballHTML(n,cls){return '<span class="b '+colorCls(n.color)+'">'+esc(n.c)+'</span>'}
-function ballsLine(nums){var reg=nums.slice(0,nums.length-1),sp=nums[nums.length-1];return '<span class="balls-inline">'+reg.map(function(n){return ballHTML(n)}).join("")+'<i class="pse">+</i>'+ballHTML(sp)+'</span>'}
+function ballWrap(n,special){return '<span class="bw"><span class="b '+colorCls(n.color)+(special?' special':'')+'">'+esc(n.c)+'</span><span class="z">'+esc(n.z||'')+'</span></span>'}
+function ballsLine(nums){var reg=nums.slice(0,nums.length-1),sp=nums[nums.length-1];return reg.map(function(n){return ballWrap(n,false)}).join('')+'<span class="plus">+</span>'+ballWrap(sp,true)}
 function rowHTML(it,label,rec,issued){var sp=spOf(it);var pick=rec;var open=sp?(esc(sp.z)+esc(sp.c)):"？00";var hit=sp?rec.judge(sp):null;var mark=hit===null?'<b class="pend">待开</b>':(hit?'<b class="hit">准</b>':'<b class="miss">错</b>');return '<div class="brow"><span class="ri">'+esc(shortIssue(issued||it.issue))+'期:</span><span class="rt">'+esc(label)+'【'+esc(pick.txt)+'】</span><span class="ro">开:'+open+' '+mark+'</span></div>'}
 var STATE={games:{},cur:"xg"};
 function normXG(md){var h=(md.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:"xg",name:"新港",issue:h.length?h[0].issue:"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.issue,nums:enrich(it.nums)}}),time:md.dailyTime||"21:34",nextIssue:(md.current||{}).issue||"",nextFrom:(md.current||{}).visibleFrom||""}}

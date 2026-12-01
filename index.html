@@ -14,14 +14,14 @@ main{padding:0 14px}
 .cellhero b{display:block;margin-top:4px;font:900 26px/1 "Songti SC",serif}
 .cellhero .big{font:900 30px/1 "Courier New",monospace;color:var(--red)}
 .balls{display:flex;justify-content:center;align-items:flex-start;gap:2px;margin:10px 0;flex-wrap:nowrap;overflow-x:auto;padding:2px 0}
-.bw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;background:transparent;flex:0 0 44px;width:44px}
-.b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid #1d201d;font:900 18px/1 Arial;background:#fff;color:#1d201d;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.bw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;background:transparent;flex:0 0 44px;width:44px}
+.b{box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid #1d201d;font:900 18px/1 Arial;background:#fff;color:#fff}
 .b.red{background:#c0202a;border-color:#7e0f16;color:#fff}
 .b.blue{background:#1f5c98;border-color:#0f3a66;color:#fff}
 .b.green{background:#1f7a4d;border-color:#0d4d2f;color:#fff}
-.b.special{background:#1d201d;border-color:#000;color:#f5c451;box-shadow:0 0 0 3px #f0d9a8}
+.b.special{box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
 .z{font:900 14px/1 "Songti SC",serif;color:#222}
-.plus{display:flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;min-width:18px;height:44px;margin:0 5px;font:900 18px/1 Arial;color:var(--red);background:transparent}
+.plus{display:flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;min-width:16px;height:44px;margin:0 6px;font:700 20px/1 Arial;color:#333;background:transparent}
 .balls-inline{display:inline-flex;gap:2px;align-items:center}
 .balls-inline .b{width:28px;height:28px;font-size:12px;border-width:2px}
 .balls-inline .pse{font:900 11px/1 Arial;color:var(--red);font-style:normal;padding:0 1px}
@@ -147,7 +147,7 @@ function rowHTML(it,label,rec,issued){var sp=spOf(it);var pick=rec;var open=sp?(
 var STATE={games:{},cur:"xg"};
 function normXG(md){var h=(md.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:"xg",name:"新港",issue:h.length?h[0].issue:"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.issue,nums:enrich(it.nums)}}),time:md.dailyTime||"21:34",nextIssue:(md.current||{}).issue||"",nextFrom:(md.current||{}).visibleFrom||""}}
 function normGame(g,key,time){var h=(g.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:key,name:key==="xa"?"新澳":"香港",issue:h.length?(h[0].shortIssue||h[0].issue):"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.shortIssue||it.issue,nums:enrich(it.nums)}}),time:time,nextIssue:h.length?(parseInt(h[0].shortIssue||h[0].issue,10)+1):"",nextFrom:""}}
-function loadAll(){return Promise.all([getJSON("manual-draw.json"),getJSON("draw.json"),getJSON("site-config.json")]).then(function(r){var md=r[0]||{},draw=r[1]||{},cfg=r[2]||{};var times=(cfg&&cfg.drawTimes)||{};if(md.history&&md.history.length)STATE.games.xg=normXG(md);(draw.games||[]).forEach(function(x){if(x.rule==="Macau")STATE.games.xa=normGame(x,"xa",(times.newmo&&times.newmo.time)||"21:30");if(x.rule==="HongKong")STATE.games.hk=normGame(x,"hk",(times.hk&&times.hk.time)||"21:30")});render()})}
+function loadAll(){return Promise.all([getJSON("manual-draw.json"),getJSON("draw.json"),getJSON("site-config.json")]).then(function(r){var md=r[0]||{},draw=r[1]||{},cfg=r[2]||{};var times=(cfg&&cfg.drawTimes)||{};if(md.history&&md.history.length)STATE.games.xg=normXG(md);(draw.games||[]).forEach(function(x){if(x.rule==="Macau")STATE.games.xa=normGame(x,"xa",(times.newmo&&times.newmo.time)||"21:30");if(x.rule==="HongKong")STATE.games.hk=normGame(x,"hk","周二/四/六 21:30")});render()})}
 function curGame(){return STATE.games[STATE.cur]||STATE.games.xg}
 function render(){var g=curGame();if(!g)return;
 var hotEl=document.getElementById("hot"),allEl=document.getElementById("blocks");var h=g.history||[];

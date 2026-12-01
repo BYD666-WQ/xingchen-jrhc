@@ -34,6 +34,7 @@ main{padding:0 14px}
 .secttl span{padding:4px 0;font:900 11px/1 "Courier New",monospace;letter-spacing:.1em;color:var(--muted);text-align:center}
 .secttl span:nth-child(2){color:var(--ink)}
 .blk{border:2px solid var(--ink);margin:0 0 10px;background:#fff;max-width:100%;box-sizing:border-box;overflow:hidden}
+.blk h2 em.cov{font:700 10px/1.3 "Courier New",monospace;color:#6b675e;display:block;margin-top:2px}
 .blk h2{margin:0;padding:6px 8px;border-bottom:2px solid var(--ink);background:#f3efe6;display:grid;grid-template-columns:1fr auto;align-items:baseline;font:900 17px/1.3 "Songti SC",serif;color:#7e0f16}
 .blk h2 em{font:700 9px/1 "Courier New",monospace;color:var(--muted);font-style:normal}
 .brow{display:block;width:100%;box-sizing:border-box;overflow:hidden;border-bottom:1px solid var(--grid);font-size:15px;padding:5px 6px}
@@ -99,51 +100,53 @@ function pHash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%99
 var IDIOMS=[["鸡飞狗跳",["鸡","狗"]],["龙马精神",["龙","马"]],["虎头蛇尾",["虎","蛇"]],["守株待兔",["兔"]],["亡羊补牢",["羊"]],["鼠目寸光",["鼠"]],["牛气冲天",["牛"]],["猴年马月",["猴","马"]],["杀鸡儆猴",["鸡","猴"]],["容羊补牢",["羊"]]];
 function idiomPick(issue){return IDIOMS[pHash(String(issue))%IDIOMS.length]}
 var RULES={
-parity:function(p){var sp=p[0].nums[p[0].nums.length-1];var par=parseInt(sp.c,10)%2?"单数":"双数";var zs=top(allNums(p,5),function(x){return x.z},2);return {txt:par+"+"+zs.join(""),judge:function(c){return (parseInt(c.c,10)%2?"单数":"双数")===par&&zs.indexOf(c.z)>=0}}},
-secretOne:function(p){var sp=p[0].nums[p[0].nums.length-1];var z=ZOD_ORDER[(ZOD_ORDER.indexOf(sp.z)+2)%12];return {txt:"秘肖"+z,judge:function(c){return c.z===z}}},
+parity:function(p){var sp=spOf(p[0]);var par=parseInt(sp.c,10)%2?"单数":"双数";var zs=top(allNums(p,5),function(x){return x.z},2);return {txt:par+"+"+zs.join(""),judge:function(c){return (parseInt(c.c,10)%2?"单数":"双数")===par||zs.indexOf(c.z)>=0}}},
+secretOne:function(p){var sp=spOf(p[0]);var z=ZOD_ORDER[(ZOD_ORDER.indexOf(sp.z)+2)%12];return {txt:"秘肖"+z,judge:function(c){return c.z===z}}},
 superOne:function(p){var z=top(spArr(p,6),function(x){return x.z},1)[0]||"";return {txt:"超准"+z,judge:function(c){return c.z===z}}},
 buyWhat:function(p){var cs=top(allNums(p,5),function(x){return x.c},3);return {txt:"三码 "+cs.join(" "),judge:function(c){return cs.indexOf(c.c)>=0}}},
-jiaqin:function(p){var sp=spArr(p,6);var jq=sp.filter(function(x){return JIAQIN.indexOf(x.z)>=0}).length;var isJ=jq>sp.length-jq;var group=isJ?JIAQIN:ZOD_ALL.filter(function(z){return JIAQIN.indexOf(z)<0});return {txt:(isJ?"家禽":"野兽")+"+"+group.slice(0,2).join(""),judge:function(c){return group.indexOf(c.z)>=0}}},
+jiaqin:function(p){var sp=spArr(p,6);var jq=sp.filter(function(x){return JIAQIN.indexOf(x.z)>=0}).length;var isJ=jq>sp.length-jq;var g=isJ?JIAQIN:ZOD_ALL.filter(function(z){return JIAQIN.indexOf(z)<0});return {txt:(isJ?"家禽":"野兽")+"+"+g.slice(0,2).join(""),judge:function(c){return g.indexOf(c.z)>=0}}},
 win6:function(p){var zs=top(allNums(p,5),function(x){return x.z},6);return {txt:"六肖 "+zs.join(""),judge:function(c){return zs.indexOf(c.z)>=0}}},
 cut2:function(p){var ks=cold(allNums(p,10),function(x){return x.z},2);return {txt:"砍 "+ks.join(""),judge:function(c){return ks.indexOf(c.z)<0}}},
-repeat:function(p){var sp=p[0].nums[p[0].nums.length-1];return {txt:"重肖"+sp.z,judge:function(c){return c.z===sp.z}}},
+repeat:function(p){return {txt:"重肖"+spOf(p[0]).z,judge:function(c){return c.z===spOf(p[0]).z}}},
 kill3:function(p){var ks=cold(allNums(p,10),function(x){return x.z},3);return {txt:"杀 "+ks.join(""),judge:function(c){return ks.indexOf(c.z)<0}}},
-tail1:function(p){var sp=p[0].nums[p[0].nums.length-1];var t=String(sp.c).slice(-1);return {txt:"平特尾"+t,judge:function(c){return String(c.c).slice(-1)===t}}},
+tail1:function(p){var t=String(spOf(p[0]).c).slice(-1);return {txt:"平特尾"+t,judge:function(c){return (c.all||[c]).some(function(n){return String(n.c).slice(-1)===t})}}},
 sixSix:function(p){var zs=top(allNums(p,5),function(x){return x.z},6);var cs=top(allNums(p,5),function(x){return x.c},6);return {txt:"六肖"+zs.join("")+" / 六码 "+cs.join(" "),judge:function(c){return zs.indexOf(c.z)>=0||cs.indexOf(c.c)>=0}}},
-heads:function(p){var hs=top(allNums(p,5),function(x){return String(parseInt(x.c,10)).slice(0,-1)||"0"},2);return {txt:"三头 "+hs.join(" ")+"头",judge:function(c){var h=String(parseInt(c.c,10)).slice(0,-1)||"0";return hs.indexOf(h)>=0}}},
-size:function(p){var sp=p[0].nums[p[0].nums.length-1];var v=parseInt(sp.c,10)>=25?"大":"小";return {txt:"精准"+v,judge:function(c){return (parseInt(c.c,10)>=25?"大":"小")===v}}},
-idiom:function(p,issue){var it=idiomPick(issue);return {txt:it[0],judge:function(c){return it[1].indexOf(c.z)>=0}}},
+heads:function(p){var hs=top(allNums(p,5),function(x){return String(parseInt(x.c,10)).slice(0,-1)||"0"},3);return {txt:"三头 "+hs.join(" ")+"头",judge:function(c){var h=String(parseInt(c.c,10)).slice(0,-1)||"0";return hs.indexOf(h)>=0}}},
+size:function(p){var v=parseInt(spOf(p[0]).c,10)>=25?"大":"小";return {txt:"精准"+v,judge:function(c){return (parseInt(c.c,10)>=25?"大":"小")===v}}},
+idiom:function(p,issue){var it=idiomPick(issue);return {txt:it[0],judge:function(c){return (c.all||[c]).some(function(n){return it[1].indexOf(n.z)>=0})}}},
 four:function(p){var zs=top(allNums(p,5),function(x){return x.z},4);return {txt:"四肖 "+zs.join(""),judge:function(c){return zs.indexOf(c.z)>=0}}},
 inner3:function(p){var cs=top(allNums(p,5),function(x){return x.c},3);return {txt:"内幕 "+cs.join(" "),judge:function(c){return cs.indexOf(c.c)>=0}}},
-killTable:function(p){var sp=p[0].nums[p[0].nums.length-1];var k={z:sp.z,sum:dsum(sp.c),hw:halfWave(sp),tail:String(sp.c).slice(-1)};return {txt:"杀 "+k.z+" 合"+k.sum+" "+k.hw+" "+k.tail+"尾",judge:function(c){return c.z!==k.z&&dsum(c.c)!==String(k.sum)&&halfWave(c)!==k.hw&&String(c.c).slice(-1)!==k.tail}}},
+killTable:function(p){var sp=spOf(p[0]);var k={z:sp.z,sum:String(dsum(sp.c)),hw:halfWave(sp),tail:String(sp.c).slice(-1)};return {txt:"杀 "+k.z+" 合"+k.sum+" "+k.hw+" "+k.tail+"尾",judge:function(c){return c.z!==k.z&&String(dsum(c.c))!==k.sum&&halfWave(c)!==k.hw&&String(c.c).slice(-1)!==k.tail}}},
 nineKill:function(p,issue){var k=ZOD_ALL[parseInt(issue,10)%12];return {txt:"禁肖"+k,judge:function(c){return c.z!==k}}},
 fiveZ:function(p){var zs=top(allNums(p,5),function(x){return x.z},5);return {txt:"五肖 "+zs.join(""),judge:function(c){return zs.indexOf(c.z)>=0}}},
 nineZ:function(p){var zs=top(allNums(p,5),function(x){return x.z},9);return {txt:"九肖 "+zs.join(""),judge:function(c){return zs.indexOf(c.z)>=0}}},
-tail2:function(p){var sp=p[0].nums[p[0].nums.length-1];var t=parseInt(String(sp.c).slice(-1),10);var ts=[String(t),String((t+1)%10)];return {txt:"平特尾"+ts.join(" "),judge:function(c){return ts.indexOf(String(c.c).slice(-1))>=0}}},
-halfWaveKill:function(p){var sp=p[0].nums[p[0].nums.length-1];var hw=halfWave(sp);return {txt:"杀半波 "+hw,judge:function(c){return halfWave(c)!==hw}}},
-sumKill:function(p){var sp=p[0].nums[p[0].nums.length-1];var s=dsum(sp.c);return {txt:"杀合 "+s,judge:function(c){return dsum(c.c)!==String(s)}}},
+tail2:function(p){var t=parseInt(String(spOf(p[0]).c).slice(-1),10);var ts=[String(t),String((t+1)%10)];return {txt:"平特尾"+ts.join(" "),judge:function(c){return (c.all||[c]).some(function(n){return ts.indexOf(String(n.c).slice(-1))>=0})}}},
+halfWaveKill:function(p){var hw=halfWave(spOf(p[0]));return {txt:"杀半波 "+hw,judge:function(c){return halfWave(c)!==hw}}},
+sumKill:function(p){var s=String(dsum(spOf(p[0]).c));return {txt:"杀合 "+s,judge:function(c){return String(dsum(c.c))!==s}}},
 colorTrend:function(p){var cs=top(spArr(p,6),function(x){return x.color},1)[0]||"红";return {txt:cs+"波",judge:function(c){return c.color===cs}}},
 tail3:function(p){var ts=top(spArr(p,10),function(x){return String(x.c).slice(-1)},3);return {txt:"三尾 "+ts.join(" "),judge:function(c){return ts.indexOf(String(c.c).slice(-1))>=0}}},
-missZ:function(p){var best="",bm=-1;ZOD_ALL.forEach(function(z){var m=0;for(var i=0;i<p.length;i++){var sp=p[i].nums[p[i].nums.length-1];if(sp&&sp.z===z)break;m++}if(m>bm){bm=m;best=z}});return {txt:"回补"+best,judge:function(c){return c.z===best}}},
-nextZ:function(p){var sp=p[0].nums[p[0].nums.length-1];var z=ZOD_ORDER[(ZOD_ORDER.indexOf(sp.z)+1)%12];return {txt:"定位"+z,judge:function(c){return c.z===z}}}
+missZ:function(p){var best="",bm=-1;ZOD_ALL.forEach(function(z){var m=0;for(var i=0;i<p.length;i++){var sp=spOf(p[i]);if(sp&&sp.z===z)break;m++}if(m>bm){bm=m;best=z}});return {txt:"回补"+best,judge:function(c){return c.z===best}}},
+nextZ:function(p){var z=ZOD_ORDER[(ZOD_ORDER.indexOf(spOf(p[0]).z)+1)%12];return {txt:"定位"+z,judge:function(c){return c.z===z}}},
+nanxiao:function(p){var sp=spArr(p,6);var MAN=["鼠","牛","虎","龙","马","猴","狗"],WOMAN=["兔","蛇","羊","鸡","猪"];var mn=sp.filter(function(x){return MAN.indexOf(x.z)>=0}).length;var isMan=mn>sp.length-mn;var g=isMan?MAN:WOMAN;return {txt:(isMan?"男肖":"女肖")+"+"+g.slice(0,2).join(""),judge:function(c){return g.indexOf(c.z)>=0}}},
+lianxiao:function(p){var a=(p[0].nums||[]).map(function(n){return n.z}),b=(p[1].nums||[]).map(function(n){return n.z});var inter=a.filter(function(z){return b.indexOf(z)>=0});if(!inter.length)inter=[spOf(p[0]).z];return {txt:"连"+inter.slice(0,2).join(""),judge:function(c){return inter.indexOf(c.z)>=0}}},
+lianwei:function(p){var a=(p[0].nums||[]).map(function(n){return String(n.c).slice(-1)}),b=(p[1].nums||[]).map(function(n){return String(n.c).slice(-1)});var inter=a.filter(function(x){return b.indexOf(x)>=0});if(!inter.length)inter=[String(spOf(p[0]).c).slice(-1)];return {txt:"连尾"+inter.slice(0,2).join(""),judge:function(c){return inter.indexOf(String(c.c).slice(-1))>=0}}},
+kill1:function(p){var k=cold(allNums(p,10),function(x){return x.z},1)[0];return {txt:"杀"+k,judge:function(c){return c.z!==k}}},
+parity2:function(p){var sp=spOf(p[1]);var par=parseInt(sp.c,10)%2?"单数":"双数";var wantEven=par==="单数";var cnt=cntMap(allNums(p.slice(1),5),function(x){return x.z});var cand=ZOD_ALL.filter(function(z){for(var i=1;i<=49;i++){if(ZOD_ORDER[(i-1)%12]===z&&((i%2===0)===wantEven))return true}return false});cand.sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0)});var zs=cand.slice(0,2);return {txt:par+"+"+zs.join(""),judge:function(c){return (parseInt(c.c,10)%2?"单数":"双数")===par||zs.indexOf(c.z)>=0}}},
+size2:function(p){var big=parseInt(spOf(p[1]).c,10)>=25;var cnt=cntMap(allNums(p.slice(1),5),function(x){return x.z});var cand=ZOD_ALL.filter(function(z){for(var i=1;i<=49;i++){if(ZOD_ORDER[(i-1)%12]===z&&((i>=25)===big))return true}return false});cand.sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0)});var zs=cand.slice(0,2);return {txt:(big?"大":"小")+"+"+zs.join(""),judge:function(c){return (parseInt(c.c,10)>=25)===big||zs.indexOf(c.z)>=0}}},
+chong:function(p){var z=spOf(p[0]).z;var ch=ZOD_ALL[(ZOD_ALL.indexOf(z)+6)%12];return {txt:"冲"+ch,judge:function(c){return c.z===ch}}},
+lin:function(p){var z=spOf(p[0]).z;var i=ZOD_ALL.indexOf(z);var a=ZOD_ALL[(i+1)%12],b=ZOD_ALL[(i+11)%12];return {txt:"邻"+a+b,judge:function(c){return c.z===a||c.z===b}}},
+sumPick:function(p){var m={};spArr(p,6).forEach(function(x){m[dsum(x.c)]=(m[dsum(x.c)]||0)+1});var arr=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,2);return {txt:"合"+arr.join(" "),judge:function(c){return arr.indexOf(String(dsum(c.c)))>=0}}},
+halfPred:function(p){var hw=halfWave(spOf(p[0]));return {txt:hw+"半波",judge:function(c){return halfWave(c)===hw}}},
+period3:function(p){var z=spOf(p[2]).z;return {txt:"三期"+z,judge:function(c){return c.z===z}}},
+geqi:function(p){var z=spOf(p[2]).z;var two=(p[0].nums||[]).concat(p[1].nums||[]).map(function(n){return n.z});if(two.indexOf(z)>=0){var pool=ZOD_ALL.filter(function(x){return two.indexOf(x)<0});z=pool[0]||z}return {txt:"回补"+z,judge:function(c){return c.z===z}}},
+headsPick:function(p){var hs=top(spArr(p,6),function(x){return String(Math.floor(parseInt(x.c,10)/10))},3);return {txt:"三头 "+hs.join(" ")+"头",judge:function(c){return hs.indexOf(String(Math.floor(parseInt(c.c,10)/10)))>=0}}}
 };
+function numsOf(c){return c&&c.all?c.all:[c]}
+function coverageOf(rec){var n=0;for(var i=1;i<=49;i++){var c=pad(i);var ok=rec.judge({c:c,z:ZODIAC[c],color:COLOR[c],all:[{c:c,z:ZODIAC[c],color:COLOR[c]}]});if(ok===true)n++}return n}
 function ballHTML(n,cls){return '<span class="b '+colorCls(n.color)+'">'+esc(n.c)+'</span>'}
-RULES.nanxiao=function(p){var sp=spArr(p,6);var MAN=["鼠","牛","虎","龙","马","猴","狗"],WOMAN=["兔","蛇","羊","鸡","猪"];var mn=sp.filter(function(x){return MAN.indexOf(x.z)>=0}).length;var isMan=mn>sp.length-mn;var g=isMan?MAN:WOMAN;return {txt:(isMan?"男肖":"女肖")+"+"+g.slice(0,2).join(""),judge:function(c){return g.indexOf(c.z)>=0}}};
-RULES.lianxiao=function(p){var a=(p[0].nums||[]).map(function(n){return n.z}),b=(p[1].nums||[]).map(function(n){return n.z});var inter=a.filter(function(z){return b.indexOf(z)>=0});if(!inter.length)inter=[p[0].nums[p[0].nums.length-1].z];return {txt:"连"+inter.slice(0,2).join(""),judge:function(c){return inter.indexOf(c.z)>=0}}};
-RULES.lianwei=function(p){var a=(p[0].nums||[]).map(function(n){return String(n.c).slice(-1)}),b=(p[1].nums||[]).map(function(n){return String(n.c).slice(-1)});var inter=a.filter(function(x){return b.indexOf(x)>=0});if(!inter.length)inter=[String(p[0].nums[p[0].nums.length-1].c).slice(-1)];return {txt:"连尾"+inter.slice(0,2).join(""),judge:function(c){return inter.indexOf(String(c.c).slice(-1))>=0}}};
-RULES.kill1=function(p){var k=cold(allNums(p,10),function(x){return x.z},1)[0];return {txt:"杀"+k,judge:function(c){return c.z!==k}}};
-RULES.parity2=function(p){var sp=p[1].nums[p[1].nums.length-1];var par=parseInt(sp.c,10)%2?"单数":"双数";var zs=top(allNums(p.slice(1),5),function(x){return x.z},2);return {txt:par+"+"+zs.join(""),judge:function(c){return (parseInt(c.c,10)%2?"单数":"双数")===par&&zs.indexOf(c.z)>=0}}};
-RULES.size2=function(p){var sp=p[1].nums[p[1].nums.length-1];var big=parseInt(sp.c,10)>=25;var zs=[];for(var i=1;i<=49;i++){if((i>=25)===big)zs.push(ZOD_ORDER[(i-1)%12])}var uniq=zs.filter(function(z,i){return zs.indexOf(z)===i}).slice(0,2);return {txt:(big?"大":"小")+"+"+uniq.join(""),judge:function(c){var v=parseInt(c.c,10)>=25;return v===big&&uniq.indexOf(c.z)>=0}}};
-RULES.chong=function(p){var z=p[0].nums[p[0].nums.length-1].z;var ch=ZOD_ALL[(ZOD_ALL.indexOf(z)+6)%12];return {txt:"冲"+ch,judge:function(c){return c.z===ch}}};
-RULES.lin=function(p){var z=p[0].nums[p[0].nums.length-1].z;var i=ZOD_ALL.indexOf(z);var a=ZOD_ALL[(i+1)%12],b=ZOD_ALL[(i+11)%12];return {txt:"邻"+a+b,judge:function(c){return c.z===a||c.z===b}}};
-RULES.sumPick=function(p){var m={};spArr(p,6).forEach(function(x){m[dsum(x.c)]=(m[dsum(x.c)]||0)+1});var arr=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,2);return {txt:"合"+arr.join(" "),judge:function(c){return arr.indexOf(String(dsum(c.c)))>=0}}};
-RULES.halfPred=function(p){var sp=p[0].nums[p[0].nums.length-1];var hw=halfWave(sp);return {txt:hw+"半波",judge:function(c){return halfWave(c)===hw}}};
-RULES.period3=function(p){var sp=p[2].nums[p[2].nums.length-1];return {txt:"三期"+sp.z,judge:function(c){return c.z===sp.z}}};
-RULES.geqi=function(p){var z=p[2].nums[p[2].nums.length-1].z;var two=(p[0].nums||[]).concat(p[1].nums||[]).map(function(n){return n.z});return {txt:"回补"+(two.indexOf(z)<0?z:"—"),judge:function(c){return two.indexOf(z)<0&&c.z===z}}};
-RULES.headsPick=function(p){var hs=top(spArr(p,6),function(x){return String(Math.floor(parseInt(x.c,10)/10))},2);return {txt:"头"+hs.join(".")+"头",judge:function(c){return hs.indexOf(String(Math.floor(parseInt(c.c,10)/10)))>=0}}};
 function ballWrap(n,special){return '<span class="bw"><span class="b '+colorCls(n.color)+(special?' special':'')+'">'+esc(n.c)+'</span><span class="z">'+esc(n.z||'')+'</span></span>'}
 function ballsLine(nums){var reg=nums.slice(0,nums.length-1),sp=nums[nums.length-1];return reg.map(function(n){return ballWrap(n,false)}).join('')+'<span class="plus">+</span>'+ballWrap(sp,true)}
-function rowHTML(it,label,rec,issued){var sp=spOf(it);var pick=rec;var open=sp?(esc(sp.z)+esc(sp.c)):"？00";var hit=sp?rec.judge(sp):null;var mark=hit===null?'<b class="pend">待开</b>':(hit?'<b class="hit">准</b>':'<b class="miss">错</b>');return '<div class="brow"><span class="ri">'+esc(shortIssue(issued||it.issue))+'期:</span><span class="rt">'+esc(label)+'【'+esc(pick.txt)+'】</span><span class="ro">开:'+open+' '+mark+'</span></div>'}
+function rowHTML(it,label,rec,issued){var sp=spOf(it);var pick=rec;var open=sp?(esc(sp.z)+esc(sp.c)):"？00";var hit=sp?rec.judge({c:sp.c,z:sp.z,color:sp.color,all:it.nums}):null;var mark=hit===null?'<b class="pend">待开</b>':(hit?'<b class="hit">准</b>':'<b class="miss">错</b>');return '<div class="brow"><span class="ri">'+esc(shortIssue(issued||it.issue))+'期:</span><span class="rt">'+esc(label)+'【'+esc(pick.txt)+'】</span><span class="ro">开:'+open+' '+mark+'</span></div>'}
 var STATE={games:{},cur:"xg"};
 function normXG(md){var h=(md.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:"xg",name:"新港",issue:h.length?h[0].issue:"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.issue,nums:enrich(it.nums)}}),time:md.dailyTime||"21:34",nextIssue:(md.current||{}).issue||"",nextFrom:(md.current||{}).visibleFrom||""}}
 function normGame(g,key,time){var h=(g.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:key,name:key==="xa"?"新澳":"香港",issue:h.length?(h[0].shortIssue||h[0].issue):"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.shortIssue||it.issue,nums:enrich(it.nums)}}),time:time,nextIssue:h.length?(parseInt(h[0].shortIssue||h[0].issue,10)+1):"",nextFrom:""}}
@@ -152,12 +155,14 @@ function curGame(){return STATE.games[STATE.cur]||STATE.games.xg}
 function render(){var g=curGame();if(!g)return;
 var hotEl=document.getElementById("hot"),allEl=document.getElementById("blocks");var h=g.history||[];
 var hotHtml="",allHtml="",zbRows="";
-BLOCKS.forEach(function(def){var rows="",hitN=0,missN=0,n=Math.min(def.rows||14,h.length-1);
-for(var i=0;i<n;i++){var cur=h[i],prior=h.slice(i+1);if(!prior.length)break;var rec=RULES[def.rule](prior,cur.issue);var cs=spOf(cur);var ok=cs?rec.judge(cs):null;if(ok===true)hitN++;else if(ok===false)missN++;rows+=rowHTML(cur,def.name,rec,cur.issue)}
-if(g.nextIssue){var rec0=RULES[def.rule](h,g.nextIssue);rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期:</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00 <b class="pend">待开</b></span></div>'+rows}
-var bh='<section class="blk" id="b-'+def.id+'"><h2>'+esc(def.name)+'<em>'+(def.tag||"")+'</em></h2>'+rows+'</section>';
+BLOCKS.forEach(function(def){var rows="",hitN=0,missN=0,recent=[],n=Math.min(def.rows||14,h.length-1);
+for(var i=0;i<n;i++){var cur=h[i],prior=h.slice(i+1);if(!prior.length)break;var rec=RULES[def.rule](prior,cur.issue);var cs=spOf(cur);var ok=cs?rec.judge({c:cs.c,z:cs.z,color:cs.color,all:cur.nums}):null;if(ok===true)hitN++;else if(ok===false)missN++;recent.push(ok);rows+=rowHTML(cur,def.name,rec,cur.issue)}
+var pickRec=RULES[def.rule](h,g.nextIssue||h[0].issue);var cov=coverageOf(pickRec);var pct=Math.round(cov/49*1000)/10;
+var r30=recent.slice(-30);var a30=r30.filter(function(x){return x===true}).length;var b30=r30.filter(function(x){return x===false}).length;
+if(g.nextIssue){var rec0=pickRec;rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期:</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00 <b class="pend">待开</b></span></div>'+rows}
+var p7=(def.rule==='tail1'||def.rule==='tail2'||def.rule==='idiom')?Math.round((1-Math.pow(1-cov/49,7))*1000)/10:null;var covTxt='覆盖 '+cov+' 号 · '+pct+'%'+(p7!==null?' · 7码口径 '+p7+'%':'')+' · 近30 准'+a30+'/错'+b30;var bh='<section class="blk" id="b-'+def.id+'"><h2>'+esc(def.name)+'<em class="cov">'+covTxt+'</em></h2>'+rows+'</section>';
 if(def.hot)hotHtml+=bh;else allHtml+=bh;
-zbRows+='<div><span>'+esc(def.name)+'</span><em>准'+hitN+' / 错'+missN+'</em></div>'});
+zbRows+='<div><span>'+esc(def.name)+'</span><em>覆盖'+cov+'号 · 准'+hitN+'/错'+missN+'</em></div>'});
 if(hotEl)hotEl.innerHTML=hotHtml;if(allEl)allEl.innerHTML=allHtml;var zbEl=document.getElementById("zb");if(zbEl)zbEl.innerHTML=zbRows;
 var sp0=spOf({nums:g.nums});
 if(g.nums.length){

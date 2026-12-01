@@ -160,7 +160,7 @@ for(var i=0;i<n;i++){var cur=h[i],prior=h.slice(i+1);if(!prior.length)break;var 
 var pickRec=RULES[def.rule](h,g.nextIssue||h[0].issue);var cov=coverageOf(pickRec);var pct=Math.round(cov/49*1000)/10;
 var r30=recent.slice(-30);var a30=r30.filter(function(x){return x===true}).length;var b30=r30.filter(function(x){return x===false}).length;
 if(g.nextIssue){var rec0=pickRec;rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期:</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00 <b class="pend">待开</b></span></div>'+rows}
-var p7=(def.rule==='tail1'||def.rule==='tail2'||def.rule==='idiom')?Math.round((1-Math.pow(1-cov/49,7))*1000)/10:null;var covTxt='覆盖 '+cov+' 号 · '+pct+'%'+(p7!==null?' · 7码口径 '+p7+'%':'')+' · 近30 准'+a30+'/错'+b30;var bh='<section class="blk" id="b-'+def.id+'"><h2>'+esc(def.name)+'<em class="cov">'+covTxt+'</em></h2>'+rows+'</section>';
+var p7=(def.rule==='tail1'||def.rule==='tail2'||def.rule==='idiom')?Math.round((1-Math.pow(1-cov/49,7))*1000)/10:null;var covTxt='覆盖 '+cov+' 号 · '+pct+'%'+(p7!==null?' · 7码口径 '+p7+'%':'')+' · 近'+r30.length+'期 准'+a30+'/错'+b30;var bh='<section class="blk" id="b-'+def.id+'"><h2>'+esc(def.name)+'<em class="cov">'+covTxt+'</em></h2>'+rows+'</section>';
 if(def.hot)hotHtml+=bh;else allHtml+=bh;
 zbRows+='<div><span>'+esc(def.name)+'</span><em>覆盖'+cov+'号 · 准'+hitN+'/错'+missN+'</em></div>'});
 if(hotEl)hotEl.innerHTML=hotHtml;if(allEl)allEl.innerHTML=allHtml;var zbEl=document.getElementById("zb");if(zbEl)zbEl.innerHTML=zbRows;
